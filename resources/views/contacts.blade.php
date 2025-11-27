@@ -118,7 +118,7 @@
                                 </div>
                                 <div>
                                     <h3 class="text-xl font-semibold mb-2">Email</h3>
-                                    <p class="text-gray-300">muthomi everton</p>
+                                    <p class="text-gray-300">muthomieverton@gmail.com</p>
                                 </div>
                             </div>
                             <div class="flex items-start gap-4">
@@ -139,18 +139,15 @@
                             <i class="fas fa-share-alt text-green-400"></i> Follow Us
                         </h2>
                         <div class="flex gap-4">
-                            <a href="#" class="bg-gray-700 hover:bg-gray-600 p-4 rounded-xl transition">
+                            <a href="https://www.facebook.com/" class="bg-gray-700 hover:bg-gray-600 p-4 rounded-xl transition">
                                 <i class="fab fa-facebook-f text-xl"></i>
                             </a>
-                            <a href="#" class="bg-gray-700 hover:bg-gray-600 p-4 rounded-xl transition">
+                            <a href="https://twitter.com/" class="bg-gray-700 hover:bg-gray-600 p-4 rounded-xl transition">
                                 <i class="fab fa-twitter text-xl"></i>
                             </a>
-                            <a href="#" class="bg-gray-700 hover:bg-gray-600 p-4 rounded-xl transition">
+                            <a href="https://www.instagram.com/" class="bg-gray-700 hover:bg-gray-600 p-4 rounded-xl transition">
                                 <i class="fab fa-instagram text-xl"></i>
-                            </a>
-                            <a href="#" class="bg-gray-700 hover:bg-gray-600 p-4 rounded-xl transition">
-                                <i class="fab fa-youtube text-xl"></i>
-                            </a>
+                             </a>
                         </div>
                     </div>
                 </div>

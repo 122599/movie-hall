@@ -77,7 +77,7 @@
             <!-- Header -->
             <div class="text-center mb-16">
                 <h1 class="text-5xl md:text-7xl font-black mb-6">
-                    <span class="text-transparent bg-clip-text bg-gray-700">Now Showing</span>
+                    <span class="text-transparent bg-clip-text bg-red-500">Now Showing</span>
                 </h1>
                 <p class="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto">Book your favorite movies instantly</p>
             </div>
@@ -87,6 +87,16 @@
                     {{ session('success') }}
                 </div>
             @endif
+
+            <!-- Search Bar -->
+            <div class="mb-12 max-w-2xl mx-auto">
+                <div class="relative">
+                    <input type="text" id="movieSearch" placeholder="Search movies by title, genre, or description..."
+                           class="w-full px-6 py-4 pr-12 text-lg border-2 border-gray-600 rounded-2xl bg-gray-800/50 backdrop-blur-sm text-white placeholder-gray-400 focus:outline-none focus:border-green-400 focus:bg-gray-700/50 transition-all duration-300">
+                    <i class="fas fa-search absolute right-4 top-5 text-gray-400 text-xl"></i>
+                </div>
+                <p class="text-center text-gray-400 text-sm mt-2">Find your favorite movies instantly</p>
+            </div>
 
             @if($movies->count() === 0)
                 <div class="text-center py-20">
@@ -180,6 +190,20 @@
         document.getElementById('overlay').addEventListener('click', () => {
             document.querySelector('.sidebar').classList.remove('open');
             document.getElementById('overlay').classList.add('hidden');
+        });
+
+        // Movie search functionality
+        document.getElementById('movieSearch').addEventListener('input', function() {
+            const query = this.value.toLowerCase().trim();
+            const movieCards = document.querySelectorAll('.movie-card');
+
+            movieCards.forEach(card => {
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                const description = card.querySelector('p').textContent.toLowerCase();
+
+                const matches = title.includes(query) || description.includes(query);
+                card.style.display = matches || query === '' ? 'block' : 'none';
+            });
         });
     </script>
 </body>

@@ -145,56 +145,54 @@ export default function AdminDashboard() {
   };
 
   const handleDelete = (item) => {
-    const toastId = toast.custom(
-      (t) => (
-        <div className="bg-white p-4 rounded-lg shadow-lg border border-gray-200 max-w-md">
-          <p className="text-gray-800 mb-4 text-sm md:text-base">
-            Are you sure you want to delete <strong>{item.title}</strong>?
-          </p>
-          <div className="flex justify-end space-x-2">
-            <button
-              className="px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300 text-sm md:text-base"
-              onClick={() => toast.dismiss(t.id)}
-              aria-label="Cancel deletion"
-            >
-              No
-            </button>
-            <button
-              className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 text-sm md:text-base"
-              onClick={async () => {
-                toast.dismiss(t.id);
-                try {
-                  await axios.delete(`/api/${currentEntity}/${item.id}`);
-                  toast.success(`✅ ${currentEntity.slice(0, -1)} deleted successfully!`);
-                  fetchItems();
-                } catch (err) {
-                  console.error(err);
-                  toast.error("Failed to delete movie");
-                }
-              }}
-              aria-label={`Confirm deletion of ${item.title}`}
-            >
-              Yes
-            </button>
+    if (currentEntity === ENTITIES.MOVIES) {
+      // Navigate to delete movie page
+      window.location.href = `/admin/delete-movie/${item.id}`;
+    } else {
+      // For users, keep the toast confirmation
+      const toastId = toast.custom(
+        (t) => (
+          <div className="bg-white p-4 rounded-lg shadow-lg border border-gray-200 max-w-md">
+            <p className="text-gray-800 mb-4 text-sm md:text-base">
+              Are you sure you want to delete <strong>{item.name}</strong>?
+            </p>
+            <div className="flex justify-end space-x-2">
+              <button
+                className="px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300 text-sm md:text-base"
+                onClick={() => toast.dismiss(t.id)}
+                aria-label="Cancel deletion"
+              >
+                No
+              </button>
+              <button
+                className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 text-sm md:text-base"
+                onClick={async () => {
+                  toast.dismiss(t.id);
+                  try {
+                    await axios.delete(`/api/${currentEntity}/${item.id}`);
+                    toast.success(`✅ ${currentEntity.slice(0, -1)} deleted successfully!`);
+                    fetchItems();
+                  } catch (err) {
+                    console.error(err);
+                    toast.error("Failed to delete user");
+                  }
+                }}
+                aria-label={`Confirm deletion of ${item.name}`}
+              >
+                Yes
+              </button>
+            </div>
           </div>
-        </div>
-      ),
-      { duration: Infinity }
-    );
+        ),
+        { duration: Infinity }
+      );
+    }
   };
 
   const handleEdit = (item) => {
     if (currentEntity === ENTITIES.MOVIES) {
-      setForm({
-        title: item.title,
-        description: item.description,
-        imageUrl: item.image,
-        ticket_price: item.ticket_price || "",
-        total_seats: item.total_seats || "",
-        available_seats: item.available_seats || "",
-        show_time: item.show_time || "",
-        type: item.type,
-      });
+      // Navigate to edit movie page
+      window.location.href = `/admin/edit-movie/${item.id}`;
     } else {
       setForm({
         name: item.name,
@@ -202,10 +200,10 @@ export default function AdminDashboard() {
         password: '',
         is_admin: item.is_admin,
       });
+      setCurrentId(item.id);
+      setIsEditing(true);
+      setShowModal(true);
     }
-    setCurrentId(item.id);
-    setIsEditing(true);
-    setShowModal(true);
   };
 
   const resetForm = () => {

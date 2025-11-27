@@ -29,6 +29,12 @@ Route::middleware('auth')->group(function () {
 Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/admin', fn() => view('admin.dashboard'))->name('admin.dashboard');
     Route::get('/admin/add-movie', fn() => view('admin.add-movie'))->name('admin.add-movie');
+    Route::get('/admin/edit-movie/{movie}', function (\App\Models\Movie $movie) {
+        return view('admin.edit-movie', compact('movie'));
+    })->name('admin.edit-movie');
+    Route::get('/admin/delete-movie/{movie}', function (\App\Models\Movie $movie) {
+        return view('admin.delete-movie', compact('movie'));
+    })->name('admin.delete-movie');
 });
 
 // M-PESA CALLBACK – PUBLIC & NO CSRF
